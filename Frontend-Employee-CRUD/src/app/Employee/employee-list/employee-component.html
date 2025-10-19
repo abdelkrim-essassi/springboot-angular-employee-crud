@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">Employees List</div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+        <tr>
+          <th>ID</th> <th>firstname</th> <th>lastname</th> <th>Email</th> <th>Edit</th> <th>Delete</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let e of employees">
+          <td>{{e.id}}</td>
+          <td>{{e.firstName}}</td>
+          <td>{{e.lastName}}</td>
+          <td>{{e.email}}</td>
+          <td>
+           <i class="bi-0-circle"></i>
+          </td>
+          <td>
+            <button (click)="handleDeleteEmployee(e)" class="btn btn-danger">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <button routerLink="/employee-add" class="btn btn-dark">Add Employee</button>
+
+    </div>
+  </div>
+</div>
